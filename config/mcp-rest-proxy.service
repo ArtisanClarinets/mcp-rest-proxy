@@ -1,0 +1,27 @@
+[Unit]
+Description=MCP REST Proxy (stdio MCP -> REST for GPT Actions)
+After=network.target
+
+[Service]
+Type=simple
+User=dylan2
+WorkingDirectory=/home/dylan2/mcp-rest-proxy
+
+# Environment file with PORT, HOST, MEMORY_FILE_PATH, etc.
+EnvironmentFile=/etc/mcp-rest-proxy/.env
+
+# Use node directly instead of npm
+ExecStart=/home/dylan2/.nvm/versions/node/v22.21.1/bin/node /home/dylan2/mcp-rest-proxy/server.js
+
+Restart=always
+RestartSec=3
+
+# Basic hardening (safe defaults)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/home/dylan2/mcp-rest-proxy/data
+
+[Install]
+WantedBy=multi-user.target

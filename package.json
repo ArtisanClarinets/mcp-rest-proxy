@@ -1,0 +1,65 @@
+{
+  "name": "mcp-rest-proxy",
+  "version": "1.0.0",
+  "description": "Standalone REST proxy that exposes stdio MCP servers over HTTP for GPT Actions.",
+  "type": "module",
+  "main": "server.js",
+  "license": "MIT",
+  "author": "Dylan Thompson <dylan@artisanclarinets.com>",
+  "private": true,
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "engineStrict": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "test": "node --test",
+    "audit": "npm audit",
+    "audit:fix": "npm audit fix",
+    "clean": "rm -rf node_modules package-lock.json",
+    "reinstall": "npm run clean && npm install"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.23.0",
+    "@modelcontextprotocol/server-memory": "^2025.11.25",
+    "@modelcontextprotocol/server-sequential-thinking": "^2025.11.25",
+    "@upstash/context7-mcp": "^1.0.31",
+    "@wonderwhy-er/desktop-commander": "^0.2.23",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mcp-server-actor-critic-thinking": "^1.0.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.16.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2"
+  },
+  "overrides": {},
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "proxy",
+    "openai",
+    "gpt-actions",
+    "rest"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/your-repo.git"
+  },
+  "bugs": {
+    "url": "https://example.com/your-repo/issues"
+  },
+  "homepage": "https://example.com/your-repo"
+}
